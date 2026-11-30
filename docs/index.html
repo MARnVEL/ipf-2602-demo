@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horno de carbón · Demo</title>
+<meta name="description" content="Demo interactiva del panel de operador de un horno de carbón vegetal Forno-Fornalha: S7-1200 + KTP700, proyecto IPF-2602.">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Proyecto IPF-2602 · Instituto Politécnico Formosa</p>
+    <h1>Control de un horno de carbón vegetal</h1>
+    <p class="lead">Demo interactiva del panel de operador (SIMATIC KTP700, 800 × 480) de un horno Forno-Fornalha de seis sectores, controlado por un PLC S7-1200. A la izquierda, el panel en tamaño real; a la derecha, el tablero y el horno simulados.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="lab" aria-label="Demo">
+    <div class="panelcol">
+      <div class="scalebox" id="scalebox">
+        <div class="bezel" id="bezel"><div id="hmi" role="application" aria-label="Panel de operador simulado"></div></div>
+      </div>
+      <p class="cap">Tocá <b>ENTRAR</b> y después <b>INICIAR</b>. Los botones del panel son momentáneos, como en el equipo real: actúan mientras están apretados.
+        <label><input type="checkbox" id="cbTags"> Marcar los objetos conectados a una variable</label> (pasá el mouse por encima para ver cuál).</p>
+    </div>
+    <aside class="simcol" id="sim" aria-label="Simulador"></aside>
+  </section>
+
+  <section>
+    <h2>Qué podés probar</h2>
+    <ol class="recorridos">
+      <li><b>Una hornada completa.</b> ENTRAR → INICIAR, y subí la velocidad a ×10 en el simulador. Cada compuerta abre por debajo de 500 °C y cierra desde 540 °C, por su cuenta. Después: TERMINAR QUEMA → SÍ, CERRAR (el horno queda ENFRIANDO, todo cerrado) → PARAR (QUEMA TERMINADA) → INICIAR para la próxima.</li>
+      <li><b>Parada de emergencia.</b> En el simulador, marcá el golpe de puño o sacá el aire comprimido: todas las compuertas se cierran y suena la sirena. Al resolverlo, el cartel pasa a LISTO PARA REARMAR y aparece REARMAR. El horno vuelve a PARADO, nunca solo a automático.</li>
+      <li><b>Una compuerta trabada.</b> En automático, trabá una compuerta que tenga que abrir. A los 15 s (el tiempo de maniobra) aparece NO ABRE en su mosaico y en PROBLEMAS.</li>
+      <li><b>Una termocupla cortada.</b> Marcá «cable cortado» en un sector: el número queda tapado por NO MIDE y esa compuerta se cierra y no se puede abrir.</li>
+      <li><b>Fornalha fría.</b> En automático, con la velocidad en ×60, la fornalha se enfría hasta bajar de 800 °C: aparece CARGAR LEÑA. Con el botón <i>Cargar leña</i> del simulador vuelve a subir.</li>
+      <li><b>Analizador de gases.</b> Elegí «instalado y conectado» y mirá CO y CH4 en la pantalla GASES. Con «sin comunicación», a los 5 s los valores quedan tapados por SIN DATO y sale el aviso. El analizador solo informa: el horno sigue igual.</li>
+      <li><b>A mano.</b> Con el horno PARADO, la pantalla A MANO abre y cierra cada compuerta. En cualquier otro estado los botones desaparecen. Con 540 °C o más, ABRIR no abre.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <div class="cards">
+      <div class="card"><h3>Equipos</h3><p>PLC S7-1200 CPU 1214C DC/DC/Rly con módulo de termocuplas SM 1231, panel KTP700 Basic y analizador de gases SITRANS TDL por Modbus TCP. Programado en TIA Portal V20, todo en Ladder.</p></div>
+      <div class="card"><h3>Control</h3><p>Cada compuerta es un control todo o nada con histéresis: abre a 500 °C o menos, cierra a 540 °C o más y entre medio mantiene lo último que hizo. Las consignas viven en un bloque de datos y se ajustan sin tocar la lógica.</p></div>
+      <div class="card"><h3>Seguridad</h3><p>Parada y emergencia son contactos normalmente cerrados: un cable cortado detiene el horno. Las compuertas cierran por resorte si se corta la luz o el aire. Ante cualquier duda, el horno queda sellado.</p></div>
+      <div class="card"><h3>Panel</h3><p>Pensado para operarios con guantes y poca lectura: palabras de todos los días, un botón grande para lo que hay que hacer ahora y cada problema con su «qué hacer». Los paneles Basic no tienen scripts: el PLC resume el estado en un número.</p></div>
+      <div class="card"><h3>Esta demo</h3><p>Reproduce el comportamiento del programa del controlador (Rev. 4) y la planta con un modelo térmico simple. Los valores de gases son ilustrativos. El programa del PLC no se publica.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Proyecto IPF-2602 · Instituto Politécnico Formosa «Dr. Alberto Marcelo Zorrilla» · 2026</div>
+</footer>
+
+<script src="js/ui.js"></script>
+<script src="js/proceso.js"></script>
+<script src="js/control.js"></script>
+<script src="js/avisos.js"></script>
+<script src="js/pantallas/plantilla.js"></script>
+<script src="js/pantallas/presentacion.js"></script>
+<script src="js/pantallas/horno.js"></script>
+<script src="js/pantallas/amano.js"></script>
+<script src="js/pantallas/gases.js"></script>
+<script src="js/pantallas/problemas.js"></script>
+<script src="js/simulador.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
