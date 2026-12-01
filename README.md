@@ -1,6 +1,8 @@
 # Control de un horno de carbón vegetal · Demo
 
-Demo interactiva del panel de operador de un horno de carbón vegetal Forno-Fornalha de seis sectores, controlado por un PLC Siemens S7-1200. Proyecto final IPF-2602 del Instituto Politécnico Formosa.
+Demo interactiva del panel de operador de un horno de carbón vegetal Forno-Fornalha de seis sectores, controlado por un PLC Siemens S7-1200.
+
+**Proyecto final del Grupo 2 (IPF-2602)** del Instituto Politécnico Formosa. Programa del PLC, HMI y demo web: [@MARnVEL](https://github.com/MARnVEL).
 
 **[Abrir la demo](https://marnvel.github.io/ipf-2602-demo/)**
 
