@@ -4,7 +4,7 @@ Demo interactiva del panel de operador de un horno de carbón vegetal Forno-Forn
 
 **[Abrir la demo](https://marnvel.github.io/ipf-2602-demo/)**
 
-<!-- Captura de la pantalla HORNO: capturas/horno.png -->
+[![Pantalla HORNO trabajando en automático, con el simulador a la derecha](capturas/horno.png)](https://marnvel.github.io/ipf-2602-demo/)
 
 ## Qué muestra
 
